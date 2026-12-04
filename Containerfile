@@ -107,6 +107,8 @@ RUN mkdir -p /sd && \
 # workflow sets the ref for the Vulkan image. Remove the ref from the workflow
 # when the kyuz0 base has that ref or a newer one, or the pin replaces a newer
 # llama.cpp of the base.
+# The shallow clone has no build number, so the UI download asks for bucket
+# b1 and fails. LLAMA_BUILD_NUMBER gives it the ref. The ref must be a bNNNN tag.
 # The sed applies the kyuz0 grammar patch (kyuz0 issue #70) for large tool schemas.
 # =============================================================================
 FROM registry.fedoraproject.org/fedora:44 AS llama-builder
@@ -126,6 +128,7 @@ RUN mkdir -p /out && \
             -DGGML_VULKAN=ON \
             -DGGML_RPC=ON \
             -DCMAKE_BUILD_TYPE=Release \
+            -DLLAMA_BUILD_NUMBER="${LLAMA_CPP_REF#b}" \
             -DCMAKE_INSTALL_PREFIX=/usr \
             -DLLAMA_BUILD_TESTS=OFF \
             -DLLAMA_BUILD_EXAMPLES=ON \
