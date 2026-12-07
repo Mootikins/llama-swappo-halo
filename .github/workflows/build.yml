@@ -38,8 +38,9 @@ jobs:
             tag_alias: rocm
           - backend: vulkan-radv
             tag: vulkan
-            # Qwen4 needs b12969 (PR 33626). LFM3 needs b11960. The kyuz0 base is older.
-            llama_cpp_ref: b12973
+            # No llama_cpp_ref: the kyuz0 base (b13058) is newer than Qwen4 (b12969) and
+            # LFM3 (b11960) need. A pin older than the base mixes two llama.cpp versions
+            # in /usr/lib64, and llama-server then crashes on the first request.
 
     # Skip matrix entries based on workflow_dispatch input
     # On push events, build all; on dispatch, filter by input
